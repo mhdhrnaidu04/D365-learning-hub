@@ -1,583 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D365 CRM Developer Roadmap</title>
-<style>
-  :root{
-    --ink:#0a1733;        /* deep navy text */
-    --ink-soft:#42506e;
-    --paper:#f3f0e7;      /* warm bone */
-    --paper-2:#e9e4d6;
-    --line:#c9c0ab;
-    --rail:#1b2a52;       /* dynamics-ish blue */
-    --rail-2:#0f6cbd;     /* power platform blue */
-    --accent:#e0533d;     /* signal coral */
-    --gold:#c9962f;
-    --teal:#127d77;
-    --green:#3f7d4e;
-    --card:#fbfaf5;
-    --shadow:0 1px 0 rgba(10,23,51,.06), 0 8px 30px -18px rgba(10,23,51,.35);
-    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-    --disp:'Fraunces',Georgia,'Times New Roman',serif;
-    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  }
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+# D365 CRM Developer Roadmap
 
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:var(--body);background:var(--paper);color:var(--ink);
-    line-height:1.55;-webkit-font-smoothing:antialiased;
-    background-image:
-      radial-gradient(circle at 12% -5%, rgba(15,108,189,.08), transparent 40%),
-      radial-gradient(circle at 92% 8%, rgba(224,83,61,.07), transparent 35%);
-  }
-  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+A single-page, self-contained learning roadmap for the Dynamics 365 Customer Engagement / Dataverse / Power Platform developer track. Six stages, 24 modules, each with a tutorial link and a downloadable practice sheet. Progress saves per-visitor in their own browser.
 
-  /* ---------- shell ---------- */
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  header.top{
-    position:sticky;top:0;z-index:50;
-    background:rgba(243,240,231,.86);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .top .wrap{display:flex;align-items:center;gap:18px;height:62px}
-  .brand{font-family:var(--disp);font-weight:900;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-  .brand .dot{width:11px;height:11px;border-radius:2px;background:var(--accent);box-shadow:3px 3px 0 var(--rail-2)}
-  .top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-  .top nav a{
-    font-size:12.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;
-    padding:7px 11px;border-radius:7px;letter-spacing:.01em;white-space:nowrap;
-  }
-  .top nav a:hover{background:var(--paper-2);color:var(--ink)}
-  .progresswrap{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
-  .progressbar{width:78px;height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line)}
-  .progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rail-2),var(--teal));transition:width .4s}
+**Everything lives in one file: `index.html`.** No build step, no backend, no dependencies. You just need to put it somewhere with a public URL.
 
-  /* ---------- hero ---------- */
-  .hero{padding:64px 0 38px;position:relative;overflow:hidden}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rail-2);font-weight:600;margin-bottom:18px}
-  h1.title{font-family:var(--disp);font-weight:900;font-size:clamp(38px,6.4vw,76px);line-height:.98;letter-spacing:-.025em;max-width:14ch}
-  h1.title em{font-style:italic;color:var(--accent)}
-  .lede{margin-top:20px;font-size:17px;max-width:60ch;color:var(--ink-soft)}
-  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .pill{font-family:var(--mono);font-size:11.5px;font-weight:500;border:1px solid var(--line);background:var(--card);padding:6px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:7px}
-  .pill b{color:var(--rail-2)}
-  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;font-size:12.5px;color:var(--ink-soft)}
-  .legend span{display:inline-flex;align-items:center;gap:7px}
-  .swatch{width:13px;height:13px;border-radius:3px;display:inline-block}
+---
 
-  /* ---------- stage stepper ---------- */
-  .stages{padding:8px 0 10px}
-  .stagebar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:30px}
-  @media(max-width:780px){.stagebar{grid-template-columns:repeat(2,1fr)}}
-  .stagebar button{
-    text-align:left;cursor:pointer;font:inherit;border:1px solid var(--line);
-    background:var(--card);border-radius:10px;padding:11px 12px;transition:transform .12s,border-color .12s;
-  }
-  .stagebar button:hover{transform:translateY(-2px);border-color:var(--rail-2)}
-  .stagebar .num{font-family:var(--mono);font-size:11px;color:var(--rail-2);font-weight:600}
-  .stagebar .nm{font-weight:700;font-size:13px;margin-top:2px;line-height:1.15}
-  .stagebar .wk{font-size:11px;color:var(--ink-soft);margin-top:4px;font-family:var(--mono)}
+## Quickest way to publish (pick one)
 
-  /* ---------- module sections ---------- */
-  section.stage{padding:34px 0 8px;border-top:2px solid var(--ink);margin-top:14px;scroll-margin-top:74px}
-  .stage-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-  .stage-head .idx{font-family:var(--disp);font-weight:900;font-size:46px;line-height:1;color:var(--accent);letter-spacing:-.03em}
-  .stage-head h2{font-family:var(--disp);font-weight:600;font-size:30px;letter-spacing:-.02em;line-height:1.05}
-  .stage-head .tag{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink-soft);background:var(--card)}
-  .stage-sub{color:var(--ink-soft);font-size:15px;max-width:75ch;margin:6px 0 24px}
+### Option A — Netlify Drop (fastest, no account-Git needed)
+1. Go to <https://app.netlify.com/drop>
+2. Drag the **entire `d365-roadmap-site` folder** onto the page.
+3. You get a live URL instantly (e.g. `https://random-name.netlify.app`).
+4. (Optional) Create a free account to rename the site or add a custom domain.
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-  .mod{
-    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0;overflow:hidden;
-    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:border-color .15s;
-  }
-  .mod:hover{border-color:var(--rail-2)}
-  .mod-top{padding:15px 16px 12px;border-bottom:1px dashed var(--line);position:relative}
-  .mod-bar{height:4px;width:100%}
-  .mod h3{font-size:16px;font-weight:700;letter-spacing:-.01em;padding-right:30px;line-height:1.2}
-  .mod .blurb{font-size:13px;color:var(--ink-soft);margin-top:6px}
-  .mod-body{padding:13px 16px 16px;flex:1;display:flex;flex-direction:column;gap:12px}
-  .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--rail-2);font-weight:600;margin-bottom:6px}
-  ul.topics{list-style:none;display:flex;flex-direction:column;gap:5px}
-  ul.topics li{font-size:13.5px;padding-left:18px;position:relative}
-  ul.topics li::before{content:'›';position:absolute;left:2px;color:var(--accent);font-weight:700}
-  .skills{display:flex;flex-wrap:wrap;gap:6px}
-  .skills span{font-family:var(--mono);font-size:11px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
-  .proj{font-size:13px;background:rgba(18,125,119,.08);border-left:3px solid var(--teal);padding:9px 11px;border-radius:0 8px 8px 0}
-  .proj b{color:var(--teal)}
-  .check{
-    position:absolute;top:13px;right:13px;width:24px;height:24px;border-radius:7px;
-    border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;
-    transition:all .15s;
-  }
-  .check:hover{border-color:var(--green)}
-  .check svg{width:14px;height:14px;stroke:var(--green);stroke-width:3;fill:none;opacity:0;transform:scale(.5);transition:.15s}
-  .mod.done{opacity:.66}
-  .mod.done .check{background:var(--green);border-color:var(--green)}
-  .mod.done .check svg{stroke:#fff;opacity:1;transform:scale(1)}
-  .mod.done h3{text-decoration:line-through;text-decoration-color:var(--line)}
+The included `netlify.toml` tells Netlify to serve `index.html` as the homepage — nothing else to configure.
 
-  .modlinks{display:flex;flex-direction:column;gap:8px;margin-top:2px;padding-top:12px;border-top:1px dashed var(--line)}
-  .tutlink{font-size:13px;display:flex;gap:8px;align-items:flex-start;text-decoration:none;color:var(--ink)}
-  .tutlink .ic{flex:none;width:20px;height:20px;border-radius:6px;background:var(--rail-2);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:1px}
-  .tutlink span.tx{border-bottom:1.5px solid transparent}
-  .tutlink:hover span.tx{border-bottom-color:var(--rail-2);color:var(--rail-2)}
-  .practbtn{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
-    border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 11px;border-radius:8px;width:fit-content;transition:.12s}
-  .practbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-  .practbtn .ic{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none}
+### Option B — GitHub Pages (best if you already use Git / Azure DevOps)
+1. Create a new **public** GitHub repository.
+2. Upload the contents of this folder (`index.html`, `README.md`, etc.) to the repo root.
+   - Web UI: repo → **Add file → Upload files** → drag them in → **Commit**.
+   - Or with Git:
+     ```bash
+     git init
+     git add .
+     git commit -m "Publish D365 CRM roadmap"
+     git branch -M main
+     git remote add origin https://github.com/<you>/<repo>.git
+     git push -u origin main
+     ```
+3. In the repo: **Settings → Pages → Build and deployment**.
+   - Source: **Deploy from a branch**
+   - Branch: **main** / folder: **/ (root)** → **Save**
+4. Wait ~1 minute. Your site appears at `https://<you>.github.io/<repo>/`.
 
-  /* certs + resources */
-  .twocol{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-  @media(max-width:820px){.twocol{grid-template-columns:1fr}}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow)}
-  .panel h3{font-family:var(--disp);font-size:22px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
-  .cert{display:flex;gap:13px;padding:12px 0;border-bottom:1px dashed var(--line)}
-  .cert:last-child{border-bottom:0}
-  .cert .code{font-family:var(--mono);font-weight:600;font-size:13px;color:#fff;background:var(--rail);border-radius:7px;padding:7px 9px;height:fit-content;white-space:nowrap}
-  .cert .code.assoc{background:var(--teal)}
-  .cert .code.fund{background:var(--gold)}
-  .cert h4{font-size:14.5px;font-weight:700}
-  .cert p{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
-  .reslist{list-style:none;display:flex;flex-direction:column;gap:11px}
-  .reslist li{font-size:13.5px;display:flex;gap:9px;align-items:flex-start}
-  .reslist .k{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--rail-2);border:1px solid var(--line);border-radius:5px;padding:2px 6px;white-space:nowrap;margin-top:1px}
-  .reslist a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--accent)}
-  .reslist a:hover{color:var(--accent)}
+The included `.nojekyll` file stops GitHub from trying to process the page through Jekyll, so it serves exactly as-is.
 
-  /* footer */
-  footer{margin-top:50px;border-top:2px solid var(--ink);padding:30px 0 60px}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-  footer p{font-size:12.5px;color:var(--ink-soft);max-width:60ch}
-  .btn{font:inherit;font-weight:600;font-size:13px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 15px;border-radius:9px}
-  .btn.ghost{background:transparent;color:var(--ink)}
-  .btn:hover{transform:translateY(-1px)}
-  .section-anchor{scroll-margin-top:74px}
-</style>
-</head>
-<body>
+### Option C — Cloudflare Pages / Vercel (also free)
+- **Cloudflare Pages:** dashboard → Create a project → connect your repo (or direct upload) → no build command, output dir = `/` → Deploy.
+- **Vercel:** `vercel` CLI or dashboard import → Framework preset: **Other** → no build command → Deploy.
 
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><span class="dot"></span>D365&nbsp;CRM&nbsp;·&nbsp;Dev&nbsp;Path</div>
-    <nav>
-      <a href="#s0">Foundations</a>
-      <a href="#s1">Config</a>
-      <a href="#s2">Code</a>
-      <a href="#s3">PowerPlat</a>
-      <a href="#s4">Integration</a>
-      <a href="#s5">ALM</a>
-      <a href="#certs">Certs</a>
-    </nav>
-    <div class="progresswrap">
-      <span id="pct">0%</span>
-      <div class="progressbar"><i id="pbar"></i></div>
-    </div>
-  </div>
-</header>
+### Option D — Azure (stays in the Microsoft ecosystem)
+**Azure Static Web Apps (free tier):**
+- Connect the GitHub repo, set **App location** = `/` and leave **Api location** blank and **Output location** blank. Deploy.
 
-<div class="hero wrap">
-  <div class="eyebrow">Customer Engagement · Dataverse · Power Platform</div>
-  <h1 class="title">From config to <em>code</em>: the full Dynamics 365 CRM developer climb.</h1>
-  <p class="lede">A six-stage roadmap that takes you from the Dataverse data model through plugins, PCF, the Power Platform, integration patterns and ALM — the same arc a functional consultant walks when moving into technical pro-dev work. Tick modules off as you go; progress saves in your browser.</p>
-  <div class="meta-row">
-    <span class="pill"><b>6</b> stages</span>
-    <span class="pill"><b>24</b> modules</span>
-    <span class="pill">~<b>20–28</b> weeks part-time</span>
-    <span class="pill">Targets <b>PL-400</b> + <b>PL-600</b></span>
-    <span class="pill"><b>24</b> tutorials + practice sheets</span>
-  </div>
-  <div class="legend">
-    <span><i class="swatch" style="background:var(--gold)"></i>Beginner</span>
-    <span><i class="swatch" style="background:var(--teal)"></i>Intermediate</span>
-    <span><i class="swatch" style="background:var(--accent)"></i>Advanced</span>
-    <span><i class="swatch" style="background:var(--rail)"></i>Architect</span>
-  </div>
-</div>
+**Azure Blob static website:**
+- Storage account → **Static website** → Enable → set **Index document name** = `index.html` → upload `index.html` to the `$web` container → use the primary endpoint URL.
 
-<div class="wrap stages">
-  <div class="stagebar" id="stagebar"></div>
-</div>
+---
 
-<main class="wrap" id="content"></main>
+## What a public visitor gets
 
-<div class="wrap section-anchor" id="certs" style="margin-top:30px">
-  <div class="twocol">
-    <div class="panel">
-      <h3>Certification ladder</h3>
-      <div class="cert">
-        <span class="code fund">PL-900</span>
-        <div><h4>Power Platform Fundamentals</h4><p>Entry point. Business value of Power Apps, Power Automate, Power BI, Power Pages and Dataverse. Skip only if you already work in the platform daily.</p></div>
-      </div>
-      <div class="cert">
-        <span class="code fund">MB-910</span>
-        <div><h4>D365 Fundamentals (CRM / Customer Engagement)</h4><p>Sales, Customer Service, Field Service, Marketing concepts. Grounds the apps your code will extend.</p></div>
-      </div>
-      <div class="cert">
-        <span class="code assoc">PL-200</span>
-        <div><h4>Power Platform Functional Consultant</h4><p>Bridge cert. Model-driven apps, Dataverse modelling, security, automation, business rules. Natural step from functional work.</p></div>
-      </div>
-      <div class="cert">
-        <span class="code">PL-400</span>
-        <div><h4>Power Platform Developer (Associate)</h4><p>The core developer goal. Plug-ins, custom APIs, PCF, client scripting, Web API, ALM. Everything in stages 2–5 maps here.</p></div>
-      </div>
-      <div class="cert">
-        <span class="code">PL-600</span>
-        <div><h4>Power Platform Solution Architect (Expert)</h4><p>Capstone. Requires PL-200 or PL-400 first. Architecture, ALM strategy, integration, governance, ADM at scale.</p></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Anchor resources</h3>
-      <ul class="reslist">
-        <li><span class="k">DOCS</span><div>Microsoft Learn — <a href="https://learn.microsoft.com/power-platform/developer/" target="_blank" rel="noopener">Power Platform Developer docs</a> & <a href="https://learn.microsoft.com/power-apps/developer/data-platform/" target="_blank" rel="noopener">Dataverse Developer Guide</a></div></li>
-        <li><span class="k">PATH</span><div>Learn paths for <a href="https://learn.microsoft.com/training/courses/pl-400t00" target="_blank" rel="noopener">PL-400</a> and <a href="https://learn.microsoft.com/training/courses/pl-600t00" target="_blank" rel="noopener">PL-600</a></div></li>
-        <li><span class="k">TOOL</span><div><a href="https://www.xrmtoolbox.com/" target="_blank" rel="noopener">XrmToolBox</a> — indispensable community tooling for metadata, FetchXML, security & solutions</div></li>
-        <li><span class="k">SDK</span><div><a href="https://learn.microsoft.com/power-apps/developer/data-platform/download-tools-nuget" target="_blank" rel="noopener">Dataverse SDK & Plugin Registration Tool</a> via NuGet; <a href="https://pac.microsoft.com/" target="_blank" rel="noopener">Power Platform CLI (pac)</a></div></li>
-        <li><span class="k">API</span><div><a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/overview" target="_blank" rel="noopener">Dataverse Web API reference</a> + try in Postman</div></li>
-        <li><span class="k">COMM</span><div>Power Apps Community, Dynamics 365 Community blogs, and the <a href="https://learn.microsoft.com/power-apps/maker/data-platform/" target="_blank" rel="noopener">Dataverse maker docs</a></div></li>
-      </ul>
-    </div>
-  </div>
-</div>
+- **Tutorial links** open Microsoft Learn / official PL-400 GitHub labs in a new tab (needs internet, as expected).
+- **Practice sheets** download as Markdown, generated in the browser — works offline, no server.
+- **Progress checkboxes** save in each visitor's own browser (`localStorage`). Every person tracks their own progress; nobody sees anyone else's. Clearing site data resets it.
+- **Print / Save as PDF** button for an offline copy.
 
-<footer>
-  <div class="wrap">
-    <p>An opinionated learning path for the Dynamics 365 Customer Engagement / Dataverse developer track. Progress is stored locally in this browser only — clearing site data resets it. Not affiliated with Microsoft.</p>
-    <div style="display:flex;gap:10px">
-      <button class="btn ghost" id="dlall">Download all sheets</button>
-      <button class="btn ghost" id="reset">Reset progress</button>
-      <button class="btn" id="print">Print / Save PDF</button>
-    </div>
-  </div>
-</footer>
+Because it's 100% client-side, there is no database, no cost per visitor, and nothing to maintain.
 
-<script>
-const DATA = [
-  {
-    id:'s0', idx:'01', name:'Foundations', tag:'Weeks 1–3', level:'Beginner', color:'var(--gold)',
-    sub:'Understand what Dynamics 365 CE actually is, and the Dataverse platform every line of code will touch. No coding yet — model thinking first.',
-    mods:[
-      { t:'The CE ecosystem & licensing', lvl:'var(--gold)',
-        blurb:'Map the first-party apps and where Dataverse sits underneath.',
-        topics:['Sales, Customer Service, Field Service, Marketing apps','First-party vs custom apps on Dataverse','Environments, tenants & geographies','Licensing models and capacity'],
-        skills:['Dataverse','Environments','Power Platform Admin'],
-        proj:'Spin up a free Power Platform Developer environment and tour each first-party app.' },
-      { t:'Dataverse data model', lvl:'var(--gold)',
-        blurb:'Tables, columns, relationships and the metadata that drives everything.',
-        topics:['Standard vs custom tables, ownership types','Column data types & calculated/rollup columns','1:N, N:1, N:N relationships & lookups','Alternate keys, choices (option sets)'],
-        skills:['Tables','Relationships','Metadata'],
-        proj:'Design a small CRM schema (Accounts→Cases→Tasks) from scratch with proper relationships.' },
-      { t:'Security model', lvl:'var(--gold)',
-        blurb:'The RBAC layer you must respect in every plugin and query.',
-        topics:['Business units, teams, security roles','Record-level vs table-level privileges','Hierarchy security & field-level security','Owner vs access teams, sharing'],
-        skills:['Security Roles','RBAC','Field Security'],
-        proj:'Configure a role that restricts Case deletion and read-only on a sensitive field.' },
-      { t:'Model-driven & canvas apps', lvl:'var(--gold)',
-        blurb:'How users experience the data you model and extend.',
-        topics:['Model-driven app composition & site map','Forms, views, charts, dashboards','Canvas app basics & Power Fx intro','When to choose which app type'],
-        skills:['Model-driven','Canvas','Power Fx'],
-        proj:'Build a model-driven app surfacing your schema with a custom form and view.' },
-    ]
-  },
-  {
-    id:'s1', idx:'02', name:'Configuration', tag:'Weeks 3–6', level:'Beginner', color:'var(--gold)',
-    sub:'Low-code extension is the developer’s first reflex: always ask “can config do this?” before writing code. Master declarative logic and queries.',
-    mods:[
-      { t:'Business rules & logic', lvl:'var(--gold)',
-        blurb:'Declarative form/table logic without code.',
-        topics:['Business rules scope & conditions','Business process flows (BPF)','Calculated & rollup fields in depth','Duplicate detection rules'],
-        skills:['Business Rules','BPF','Rollups'],
-        proj:'Add a BPF to your Case table and a business rule that shows/hides fields conditionally.' },
-      { t:'FetchXML & query basics', lvl:'var(--teal)',
-        blurb:'The native query language of Dataverse.',
-        topics:['FetchXML structure, link-entity, aggregates','Advanced Find → query design','Views & saved queries','Intro to QueryExpression objects'],
-        skills:['FetchXML','Advanced Find','Queries'],
-        proj:'Write a FetchXML query joining 3 tables with an aggregate; test it in XrmToolBox.' },
-      { t:'Power Automate flows', lvl:'var(--teal)',
-        blurb:'Cloud automation that replaces much classic workflow code.',
-        topics:['Automated, instant & scheduled flows','Dataverse triggers & the connector','Expressions, conditions, loops','Child flows & error handling'],
-        skills:['Power Automate','Connectors','Expressions'],
-        proj:'Build a flow: on Case create, post to Teams and create a follow-up Task.' },
-      { t:'Solutions & environments intro', lvl:'var(--gold)',
-        blurb:'How customizations are packaged — the gateway to ALM.',
-        topics:['Managed vs unmanaged solutions','Publishers & prefixes, solution layering','Default vs custom publisher','Environment strategy (dev/test/prod)'],
-        skills:['Solutions','Publishers','Layering'],
-        proj:'Package all your work into a custom solution with a proper publisher prefix.' },
-    ]
-  },
-  {
-    id:'s2', idx:'03', name:'Pro-Code Core', tag:'Weeks 6–12', level:'Intermediate', color:'var(--teal)',
-    sub:'The heart of PL-400. Server-side plug-ins, the Dataverse SDK, custom APIs and client-side scripting — where functional consultants become developers.',
-    mods:[
-      { t:'C# & the Dataverse SDK', lvl:'var(--teal)',
-        blurb:'IOrganizationService, the entity model, and CRUD in code.',
-        topics:['IOrganizationService CRUD operations','Entity, EntityReference, OptionSetValue','QueryExpression vs FetchExpression','Early-bound vs late-bound, ServiceClient'],
-        skills:['C#','SDK','IOrganizationService'],
-        proj:'Console app that connects to Dataverse and performs create/retrieve/update/delete.' },
-      { t:'Plug-in development', lvl:'var(--accent)',
-        blurb:'Synchronous & async server-side logic — the signature dev skill.',
-        topics:['Event pipeline: pre/post, validation/operation','IPluginExecutionContext & images','Plugin Registration Tool & steps','Sync vs async, depth, infinite-loop guards'],
-        skills:['Plug-ins','Pipeline','Registration'],
-        proj:'Write a pre-operation plugin that auto-numbers Cases and validates a field.' },
-      { t:'Custom APIs & actions', lvl:'var(--accent)',
-        blurb:'Expose reusable server logic as first-class messages.',
-        topics:['Custom API vs custom process action','Request/response parameters','Bound vs unbound, plugin as logic','Calling custom APIs from client & flow'],
-        skills:['Custom API','Actions','Messages'],
-        proj:'Create a Custom API “CalculateRisk” callable from both a flow and JavaScript.' },
-      { t:'Client scripting (JavaScript)', lvl:'var(--teal)',
-        blurb:'Form-side logic with the modern client API.',
-        topics:['formContext & the Client API (Xrm)','OnLoad/OnChange/OnSave events','Web resources & ribbon (command bar)','Async calls with Xrm.WebApi'],
-        skills:['JavaScript','Client API','Web Resources'],
-        proj:'JS web resource that calls your Custom API on save and updates a field live.' },
-    ]
-  },
-  {
-    id:'s3', idx:'04', name:'Power Platform Dev', tag:'Weeks 12–17', level:'Advanced', color:'var(--accent)',
-    sub:'Extend the UI and platform with code components, virtual tables and AI. This is where modern Dataverse development diverges from classic CRM.',
-    mods:[
-      { t:'PCF — PowerApps Component Framework', lvl:'var(--accent)',
-        blurb:'Build reusable UI controls in TypeScript/React.',
-        topics:['Control manifest & lifecycle','Field vs dataset components','TypeScript, npm, pcf-scripts build','Packaging into solutions, harness testing'],
-        skills:['PCF','TypeScript','React'],
-        proj:'Build a PCF field control (e.g. a star-rating) and embed it on the Case form.' },
-      { t:'Virtual tables & plugins on retrieve', lvl:'var(--rail)',
-        blurb:'Surface external data as native Dataverse tables.',
-        topics:['Virtual table providers','Custom data providers via plug-ins','RetrieveMultiple plugin patterns','Read-only vs writable virtual entities'],
-        skills:['Virtual Tables','Providers','Retrieve'],
-        proj:'Expose a public REST API as a read-only virtual table in your environment.' },
-      { t:'Power Pages (portals) dev', lvl:'var(--accent)',
-        blurb:'External-facing sites on Dataverse with Liquid & web APIs.',
-        topics:['Web roles, table permissions, page security','Liquid templating & web templates','Portal Web API & FetchXML in Liquid','Authentication (Azure AD B2C / external IdP)'],
-        skills:['Power Pages','Liquid','Portal Web API'],
-        proj:'Build a portal page that lets an authenticated contact submit a Case.' },
-      { t:'Copilot & AI Builder', lvl:'var(--accent)',
-        blurb:'Add intelligence — increasingly expected of CE developers.',
-        topics:['AI Builder models (forms, prediction)','Copilot Studio agents & topics','Plugins/connectors for Copilot','Prompt actions in Power Automate'],
-        skills:['AI Builder','Copilot Studio','Prompts'],
-        proj:'Add a Copilot Studio agent that answers Case status questions from Dataverse.' },
-    ]
-  },
-  {
-    id:'s4', idx:'05', name:'Integration', tag:'Weeks 17–22', level:'Advanced', color:'var(--accent)',
-    sub:'Real CRM rarely stands alone. Connect Dataverse to the wider Azure and Microsoft 365 estate with the right pattern for each scenario.',
-    mods:[
-      { t:'Web API & OData mastery', lvl:'var(--teal)',
-        blurb:'The REST surface for every external integration.',
-        topics:['CRUD, $select/$filter/$expand/$batch','OAuth 2.0 auth & app registrations','Bound/unbound function & action calls','Pagination, concurrency, optimistic locking'],
-        skills:['Web API','OData','OAuth'],
-        proj:'From Postman, authenticate via Azure AD and run a $batch of CRUD operations.' },
-      { t:'Azure integration patterns', lvl:'var(--rail)',
-        blurb:'Event-driven and async integration at scale.',
-        topics:['Azure Service Bus & the plugin “relay”','Webhooks from the event pipeline','Azure Functions as compute','Event Grid & Dataverse events'],
-        skills:['Service Bus','Webhooks','Azure Functions'],
-        proj:'Register a webhook step that posts Case events to an Azure Function endpoint.' },
-      { t:'Data integration & migration', lvl:'var(--teal)',
-        blurb:'Bulk movement in and out of Dataverse.',
-        topics:['Dataflows & Data Import wizard','Bulk API, ExecuteMultiple, batching','Synapse Link / Fabric for analytics','Dual-write to D365 F&O (CE↔ERP)'],
-        skills:['Dataflows','Bulk API','Synapse Link'],
-        proj:'Bulk-load 5k records via ExecuteMultiple and measure throughput tuning.' },
-      { t:'M365 & Teams integration', lvl:'var(--teal)',
-        blurb:'Where most CE users actually live day to day.',
-        topics:['Dataverse + Teams, collaboration controls','Exchange/Outlook server-side sync','SharePoint document integration','Graph API touchpoints'],
-        skills:['Teams','SharePoint','Graph'],
-        proj:'Wire SharePoint document management to your Account table and test it.' },
-    ]
-  },
-  {
-    id:'s5', idx:'06', name:'ALM & Architecture', tag:'Weeks 22–28', level:'Architect', color:'var(--rail)',
-    sub:'Ship like a professional. Source control, automated pipelines, performance and the architectural judgement PL-600 demands.',
-    mods:[
-      { t:'Solutions ALM & source control', lvl:'var(--accent)',
-        blurb:'Move from clicking “export” to disciplined delivery.',
-        topics:['Source control of solutions (pac solution)','Managed solution layering & upgrades','Connection references & environment variables','Solution dependencies & cleanup'],
-        skills:['ALM','pac CLI','Git'],
-        proj:'Unpack a solution with pac CLI, commit to Git, and rebuild it from source.' },
-      { t:'CI/CD with Azure DevOps / GitHub', lvl:'var(--rail)',
-        blurb:'Automated, repeatable deployments across environments.',
-        topics:['Power Platform Build Tools / GH Actions','Export→unpack→commit→pack→import pipeline','Automated solution checker gates','Pipelines in Power Platform (native)'],
-        skills:['Azure DevOps','Pipelines','Solution Checker'],
-        proj:'Build a pipeline that promotes a solution from dev to test automatically.' },
-      { t:'Performance, testing & quality', lvl:'var(--accent)',
-        blurb:'Make extensions fast, safe and verifiable.',
-        topics:['Plugin performance & query tuning','Solution Checker & code analysis rules','Unit testing plugins (FakeXrmEasy)','Telemetry with Application Insights'],
-        skills:['Performance','Unit Testing','App Insights'],
-        proj:'Add unit tests to your auto-numbering plugin and wire App Insights telemetry.' },
-      { t:'Solution architecture (PL-600)', lvl:'var(--rail)',
-        blurb:'The judgement layer: trade-offs, governance, scale.',
-        topics:['Requirements → architecture decisions','Config-vs-code trade-off framework','Governance, CoE Starter Kit, DLP policies','Integration & data architecture at scale'],
-        skills:['Architecture','Governance','CoE'],
-        proj:'Write a 2-page solution architecture doc for an end-to-end CE scenario.' },
-    ]
-  },
-];
+---
 
-const EXTRA = {"s0-0": {"tut": {"label": "MS Learn · Get started with Power Platform", "url": "https://learn.microsoft.com/en-us/training/paths/power-plat-fundamentals/"}, "practice": ["Sign up for a free Power Platform Developer Plan environment at make.powerapps.com.", "List every first-party app available in your tenant and note which run on Dataverse.", "Identify your environment's region, type (Dev/Prod), and Dataverse database capacity.", "Document the difference between a tenant, an environment, and an app in your own words.", "Switch between two environments and confirm data does not bleed across."]}, "s0-1": {"tut": {"label": "MS Learn · Create tables & model data in Dataverse", "url": "https://learn.microsoft.com/en-us/training/paths/work-with-dataverse/"}, "practice": ["Create a custom table 'Project Request' with a primary name column.", "Add columns: Budget (Currency), Start Date (Date), Risk Score (Whole Number), Status (Choice).", "Create a 1:N relationship from Account to Project Request.", "Add a rollup column on Account that counts related Project Requests.", "Define an alternate key on Project Request and explain when you'd use it."]}, "s0-2": {"tut": {"label": "MS Learn · Get started with security roles", "url": "https://learn.microsoft.com/en-us/training/modules/get-started-security-roles/"}, "practice": ["Create a security role 'Case Agent' granting read/write on Cases but no delete.", "Add field-level security to a 'Sensitive Notes' column and restrict it to one team.", "Create two business units and move a user; observe record visibility change.", "Build an access team template and share a single record with it.", "Write a one-line rule for when to use hierarchy security vs. business units."]}, "s0-3": {"tut": {"label": "MS Learn · Create a model-driven app", "url": "https://learn.microsoft.com/en-us/training/paths/create-use-analytics-reports-power-bi/"}, "practice": ["Build a model-driven app exposing Account, Case, and Project Request.", "Customize the main Case form: add a tab, a section, and reorder fields.", "Create a public view filtered to 'Active high-risk cases' with 3 sorted columns.", "Add a chart and a dashboard to the app.", "Note one scenario where a canvas app would beat a model-driven app."]}, "s1-0": {"tut": {"label": "MS Learn · Business rules & business process flows", "url": "https://learn.microsoft.com/en-us/training/modules/get-started-business-process-flows/"}, "practice": ["Add a business rule that hides 'High-Risk Justification' unless Risk Score > 70.", "Build a 4-stage business process flow on Project Request.", "Create a calculated column 'Days Open' from Created On to today.", "Create a rollup that sums child task estimates onto the parent.", "Configure a duplicate detection rule on Account by name + city."]}, "s1-1": {"tut": {"label": "MS Learn · Build queries with FetchXML", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/overview"}, "practice": ["Write FetchXML returning Cases with their parent Account name (link-entity).", "Add a filter for status = Active and an order by Created On desc.", "Add an aggregate: count of Cases grouped by Account.", "Run and validate the query in XrmToolBox FetchXML Builder.", "Convert one Advanced Find view to FetchXML and read the generated markup."]}, "s1-2": {"tut": {"label": "MS Learn · Power Automate in a Day workshop", "url": "https://learn.microsoft.com/en-us/training/paths/automate-process-power-automate/"}, "practice": ["Build an automated flow: on Case create, post an adaptive card to Teams.", "Add a condition branch on priority and a parallel branch for a Task.", "Add try/catch scope with 'configure run after' error handling.", "Refactor shared logic into a child flow.", "Use an expression (e.g. formatDateTime / coalesce) in at least one step."]}, "s1-3": {"tut": {"label": "MS Learn · Solutions & ALM basics", "url": "https://learn.microsoft.com/en-us/training/modules/get-started-solutions/"}, "practice": ["Create a custom publisher with your own prefix (e.g. 'mahi').", "Create an unmanaged solution and add all your tables, app, and flow.", "Export it as both managed and unmanaged; note the file differences.", "Add an environment variable and a connection reference to the solution.", "Document the layering order when two solutions touch the same form."]}, "s2-0": {"tut": {"label": "MS Learn · Extend Power Platform Dataverse (SDK)", "url": "https://learn.microsoft.com/en-us/training/paths/extend-power-platform-dataverse/"}, "practice": ["Create a .NET console app and connect with ServiceClient using a connection string.", "Perform Create, Retrieve, Update, Delete on a Project Request record.", "Run a QueryExpression with a filter, then the same as a FetchExpression.", "Generate early-bound classes with pac modelbuilder and reuse them.", "Handle a FaultException and log the error code."]}, "s2-1": {"tut": {"label": "PL-400 Lab 08 · Build a Dataverse plug-in", "url": "https://microsoftlearning.github.io/PL-400_Microsoft-Power-Platform-Developer/Instructions/Labs/LAB%5BPL-400%5D_Lab08_Plugins.html"}, "practice": ["Scaffold a plug-in project with pac plugin init.", "Write a Pre-Operation plug-in on Create that auto-numbers the record.", "Add validation: throw InvalidPluginExecutionException if Budget <= 0.", "Register the assembly + step with the Plugin Registration Tool.", "Add a Post-Operation step using a pre-image and test depth/recursion guards."]}, "s2-2": {"tut": {"label": "MS Learn · Create a custom API", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api"}, "practice": ["Create a Custom API 'mahi_CalculateRisk' with input (Budget, Days) and output (Score).", "Implement the logic in a plug-in bound to the Custom API message.", "Call it from a Power Automate flow via Perform an unbound action.", "Call it from JavaScript with Xrm.WebApi.online.execute.", "Compare Custom API vs. legacy Action and note when each fits."]}, "s2-3": {"tut": {"label": "MS Learn · Client scripting with the Client API", "url": "https://learn.microsoft.com/en-us/training/paths/use-dataverse-client-api/"}, "practice": ["Write a web resource that runs on form OnLoad and OnChange of Risk Score.", "Use formContext to show/hide the justification field dynamically.", "Add a command bar button that calls your Custom API and refreshes the form.", "Use Xrm.WebApi.retrieveMultipleRecords to populate a notification.", "Add basic error handling and a Xrm.Navigation alert."]}, "s3-0": {"tut": {"label": "MS Learn · Build PCF components", "url": "https://learn.microsoft.com/en-us/training/paths/use-power-apps-component-framework/"}, "practice": ["Run pac pcf init for a field component and build with npm run build.", "Implement a star-rating control bound to the Risk Score column.", "Test it in the local PCF harness (npm start watch).", "Package it into a solution and import to your environment.", "Add it to the Case form and verify the bound value round-trips."]}, "s3-1": {"tut": {"label": "MS Learn · Create & use virtual tables", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/virtual-entities/get-started-ve"}, "practice": ["Pick a free public REST API (e.g. a sample JSON endpoint).", "Create a virtual table using the OData v4 provider OR a custom plug-in provider.", "Map external fields to Dataverse columns and set the primary key.", "Display the virtual table data in a model-driven view.", "Document why it's read-only and what a writable provider would need."]}, "s3-2": {"tut": {"label": "MS Learn · Get started with Power Pages", "url": "https://learn.microsoft.com/en-us/training/paths/power-pages-get-started/"}, "practice": ["Provision a Power Pages site bound to your environment.", "Create a web role and table permissions granting contacts access to Cases.", "Build a form page that lets an authenticated contact submit a Case.", "Use Liquid + the portal Web API to list the contact's own Cases.", "Configure authentication and test sign-in as an external user."]}, "s3-3": {"tut": {"label": "MS Learn · Create agents with Copilot Studio", "url": "https://learn.microsoft.com/en-us/training/paths/work-power-virtual-agents-bots/"}, "practice": ["Create a Copilot Studio agent connected to your environment.", "Add a topic that answers 'What is the status of my case?' from Dataverse.", "Wire a Power Automate action so the agent reads live Case data.", "Add an AI Builder prediction model on a sample dataset.", "Surface the agent in the model-driven app and test a conversation."]}, "s4-0": {"tut": {"label": "MS Learn · Use the Dataverse Web API", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/overview"}, "practice": ["Register an Azure AD app and grant Dataverse delegated permission.", "Authenticate from Postman with OAuth 2.0 and call WhoAmI.", "Run GET on accounts with $select, $filter, $top, $expand.", "Execute a $batch containing a create, update, and delete.", "Call a bound function and an unbound action via the Web API."]}, "s4-1": {"tut": {"label": "PL-400 Lab 09 · Azure integration (webhooks/Functions)", "url": "https://microsoftlearning.github.io/PL-400_Microsoft-Power-Platform-Developer/Instructions/Labs/LAB%5BPL-400%5D_Lab09_Azure.html"}, "practice": ["Create an Azure Function (HTTP trigger) that logs the incoming payload.", "Register a Webhook step in the Plugin Registration Tool.", "Trigger it on Case update and confirm the Function receives the post.", "Add a Service Bus queue and a service endpoint step as an alternative.", "Compare sync webhook vs. async Service Bus relay trade-offs."]}, "s4-2": {"tut": {"label": "MS Learn · Migrate & integrate data with Dataverse", "url": "https://learn.microsoft.com/en-us/training/modules/get-started-data-import/"}, "practice": ["Import 100+ records from a CSV using the Data Import wizard with mapping.", "Build a dataflow that loads data from an external source into Dataverse.", "Use ExecuteMultiple to bulk-create 1,000 records and time it.", "Tune batch size and continueOnError; record throughput differences.", "Note when Synapse Link / Fabric is the right choice over the Web API."]}, "s4-3": {"tut": {"label": "MS Learn · Dataverse, Teams & SharePoint integration", "url": "https://learn.microsoft.com/en-us/training/paths/work-power-platform-teams/"}, "practice": ["Enable SharePoint document management on the Account table.", "Upload a document from a record and confirm it lands in SharePoint.", "Add the Dataverse Teams app and embed a view in a Teams channel.", "Configure server-side sync for Outlook on a test mailbox.", "List one Microsoft Graph call you'd use to extend this scenario."]}, "s5-0": {"tut": {"label": "MS Learn · Implement ALM with Power Platform CLI", "url": "https://learn.microsoft.com/en-us/training/paths/implement-application-lifecycle-management/"}, "practice": ["Install Power Platform CLI (pac) and authenticate to your environment.", "Export a solution and pac solution unpack it to a folder.", "Initialize a Git repo and commit the unpacked source.", "Make a change, pack the solution, and re-import it.", "Document a clean managed-solution upgrade vs. update path."]}, "s5-1": {"tut": {"label": "MS Learn · Build CI/CD with Power Platform Build Tools", "url": "https://learn.microsoft.com/en-us/training/modules/build-deployment-pipeline-power-platform/"}, "practice": ["Create an Azure DevOps project (free tier) or a GitHub repo.", "Add Power Platform Build Tools / GitHub Actions for export and import.", "Build a pipeline: export from Dev, unpack, commit, pack, import to Test.", "Add a Solution Checker gate that fails the build on high-severity issues.", "Trigger the pipeline and verify the solution promotes automatically."]}, "s5-2": {"tut": {"label": "MS Learn · Solution Checker & quality tooling", "url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/use-powerapps-checker"}, "practice": ["Run Solution Checker on your solution and triage the results.", "Fix at least two flagged plug-in or web-resource issues.", "Add unit tests to your auto-numbering plug-in with FakeXrmEasy.", "Add an ILogger / tracing service call and review the plug-in trace log.", "Wire Application Insights and confirm telemetry appears."]}, "s5-3": {"tut": {"label": "MS Learn · PL-600 Solution Architect study guide", "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-600"}, "practice": ["Write a 2-page solution architecture doc for an end-to-end CE scenario.", "Include a config-vs-code decision table for three requirements.", "Define the environment strategy and ALM pipeline at a high level.", "Add a DLP policy and note how the CoE Starter Kit would govern it.", "List the top 5 risks and a mitigation for each."]}};
+## Custom domain (optional)
+All hosts above let you attach a custom domain for free (you supply the domain). Look for "Custom domains" in the host's dashboard and follow their DNS instructions. A `CNAME` file is included as a placeholder for GitHub Pages — edit it to your domain (e.g. `roadmap.example.com`) or delete it if you're not using one.
 
-const KEY='d365crm-roadmap-v1';
-let done = {};
-try{ done = JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ done={}; }
+---
 
-const content = document.getElementById('content');
-const stagebar = document.getElementById('stagebar');
-let total=0;
+## Updating later
+Re-deploy by replacing `index.html`:
+- **Netlify Drop / Cloudflare / Azure Blob:** re-upload the file.
+- **GitHub Pages / Static Web Apps / Vercel:** commit the new `index.html`; it redeploys automatically.
 
-DATA.forEach(stage=>{
-  // stepper
-  const b=document.createElement('button');
-  b.innerHTML=`<div class="num">${stage.idx}</div><div class="nm">${stage.name}</div><div class="wk">${stage.tag}</div>`;
-  b.onclick=()=>document.getElementById(stage.id).scrollIntoView({behavior:'smooth'});
-  stagebar.appendChild(b);
+---
 
-  const sec=document.createElement('section');
-  sec.className='stage'; sec.id=stage.id;
-  sec.innerHTML=`
-    <div class="stage-head">
-      <span class="idx">${stage.idx}</span>
-      <h2>${stage.name}</h2>
-      <span class="tag">${stage.tag} · ${stage.level}</span>
-    </div>
-    <p class="stage-sub">${stage.sub}</p>
-    <div class="grid"></div>`;
-  const grid=sec.querySelector('.grid');
-
-  stage.mods.forEach((m,i)=>{
-    total++;
-    const mid=`${stage.id}-${i}`;
-    const ex=EXTRA[mid];
-    const card=document.createElement('div');
-    card.className='mod'+(done[mid]?' done':'');
-    card.innerHTML=`
-      <div class="mod-bar" style="background:${m.lvl}"></div>
-      <div class="mod-top">
-        <div class="check" data-id="${mid}" role="checkbox" tabindex="0" aria-checked="${!!done[mid]}">
-          <svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 5"/></svg>
-        </div>
-        <h3>${m.t}</h3>
-        <p class="blurb">${m.blurb}</p>
-      </div>
-      <div class="mod-body">
-        <div>
-          <div class="lbl">What you learn</div>
-          <ul class="topics">${m.topics.map(t=>`<li>${t}</li>`).join('')}</ul>
-        </div>
-        <div>
-          <div class="lbl">Skills</div>
-          <div class="skills">${m.skills.map(s=>`<span>${s}</span>`).join('')}</div>
-        </div>
-        <div class="proj"><b>Build:</b> ${m.proj}</div>
-        <div class="modlinks">
-          <a class="tutlink" href="${ex.tut.url}" target="_blank" rel="noopener">
-            <span class="ic">▶</span><span class="tx">${ex.tut.label}</span>
-          </a>
-          <button class="practbtn" data-prac="${mid}">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-            Download practice sheet
-          </button>
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  });
-  content.appendChild(sec);
-});
-
-function toggle(id, el){
-  done[id]=!done[id];
-  localStorage.setItem(KEY,JSON.stringify(done));
-  el.closest('.mod').classList.toggle('done',done[id]);
-  el.setAttribute('aria-checked',!!done[id]);
-  updateProgress();
-}
-document.querySelectorAll('.check').forEach(el=>{
-  el.addEventListener('click',()=>toggle(el.dataset.id,el));
-  el.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(el.dataset.id,el);} });
-});
-
-function updateProgress(){
-  const n=Object.values(done).filter(Boolean).length;
-  const pct=Math.round(n/total*100);
-  document.getElementById('pbar').style.width=pct+'%';
-  document.getElementById('pct').textContent=pct+'%';
-}
-updateProgress();
-
-// ----- practice sheet download -----
-function moduleByMid(mid){
-  const [sid,i]=mid.split('-'); const st=DATA.find(s=>s.id===sid); return {st, m:st.mods[+i], n:(+i)+1};
-}
-function buildSheet(mid){
-  const {st,m,n}=moduleByMid(mid); const ex=EXTRA[mid];
-  const lines=[];
-  lines.push(`# Practice Sheet — ${m.t}`);
-  lines.push(`**Stage ${st.idx}: ${st.name}**  ·  Module ${st.idx}.${n}  ·  ${st.tag}`);
-  lines.push('');
-  lines.push(`> ${m.blurb}`);
-  lines.push('');
-  lines.push('## What to learn first');
-  m.topics.forEach(t=>lines.push(`- ${t}`));
-  lines.push('');
-  lines.push('## Skills practised');
-  lines.push(m.skills.map(s=>`\`${s}\``).join('  ·  '));
-  lines.push('');
-  lines.push('## Tutorial');
-  lines.push(`- ${ex.tut.label}: ${ex.tut.url}`);
-  lines.push('');
-  lines.push('## Hands-on exercises');
-  ex.practice.forEach((p,idx)=>lines.push(`${idx+1}. [ ] ${p}`));
-  lines.push('');
-  lines.push('## Capstone build');
-  lines.push(`- [ ] ${m.proj}`);
-  lines.push('');
-  lines.push('## Notes / blockers');
-  lines.push('_Write what tripped you up so future-you can find it fast._');
-  lines.push('');
-  lines.push('---');
-  lines.push('_D365 CRM Developer Roadmap · practice sheet_');
-  return lines.join('\n');
-}
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
-function downloadSheet(mid){
-  const {st,m,n}=moduleByMid(mid);
-  const md=buildSheet(mid);
-  const blob=new Blob([md],{type:'text/markdown'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url; a.download=`${st.idx}-${n}-${slug(m.t)}-practice.md`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-}
-document.querySelectorAll('.practbtn').forEach(b=>{
-  b.addEventListener('click',()=>downloadSheet(b.dataset.prac));
-});
-
-// ----- download ALL sheets as one combined file -----
-function downloadAll(){
-  const parts=[];
-  parts.push('# D365 CRM Developer Roadmap — Full Practice Workbook\n');
-  DATA.forEach(st=>{
-    parts.push(`\n\n# ════ Stage ${st.idx}: ${st.name} (${st.tag}) ════\n`);
-    parts.push(`${st.sub}\n`);
-    st.mods.forEach((m,i)=>{ parts.push('\n'+buildSheet(`${st.id}-${i}`)+'\n'); });
-  });
-  const blob=new Blob([parts.join('\n')],{type:'text/markdown'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url; a.download='d365-crm-roadmap-practice-workbook.md';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-}
-const allBtn=document.getElementById('dlall'); if(allBtn) allBtn.onclick=downloadAll;
-
-document.getElementById('reset').onclick=()=>{
-  if(confirm('Reset all progress?')){ done={}; localStorage.removeItem(KEY);
-    document.querySelectorAll('.mod').forEach(m=>m.classList.remove('done'));
-    document.querySelectorAll('.check').forEach(c=>c.setAttribute('aria-checked','false'));
-    updateProgress(); }
-};
-document.getElementById('print').onclick=()=>window.print();
-</script>
-</body>
-</html>
+_Not affiliated with Microsoft. Tutorial links point to Microsoft Learn and the official MicrosoftLearning PL-400 lab repository._

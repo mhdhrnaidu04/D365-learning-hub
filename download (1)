@@ -1,0 +1,11 @@
+# Netlify config for a static single-file site.
+# No build step required — index.html is served directly.
+[build]
+  publish = "."
+  command = ""
+
+# Send any unknown path to the homepage (single-page site).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
